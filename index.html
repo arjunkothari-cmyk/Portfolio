@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arjun Kothari | Cybersecurity Projects</title>
+<meta name="description" content="Cybersecurity student portfolio: SOC-style detection tools, IDS/IPS lab, and hands-on learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">arjun.kothari</a>
+  <nav>
+    <a href="#about">About</a><a href="#projects">Projects</a><a href="#competitions">Competitions</a>
+    <a href="#learning">Learning</a><a href="#certifications">Certifications</a><a href="#community">Community</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero wrap">
+  <div>
+    <p class="muted">Arjun Kothari, B.Tech Cyber Security</p>
+    <h1>I build small detection tools and learn how SOC teams work.</h1>
+    <p class="lead">I write Python that finds web attacks in server logs, and I test detection rules in my own IDS/IPS lab. This site shows the work, not just the list.</p>
+    <div class="actions" id="hero-links"></div>
+  </div>
+  <div class="term" aria-label="Illustrative terminal output">
+    <div class="term-bar"><i></i><i></i><i></i><span>sentinellog: illustrative output</span></div>
+    <pre id="term-out"></pre>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <h2>About</h2>
+  <div class="about">
+    <p>I am a third-year B.Tech Cyber Security student at COER University, Roorkee. I like the defender's side of security: reading logs, spotting an attack pattern, and explaining clearly what happened.</p>
+    <p>Right now I am building SentinelLog, a Python log analyzer, and running an IDS/IPS lab with Snort and Suricata. I am working through TryHackMe's SOC Analyst path and preparing for the SOC Analyst L2 path (SIEM, incident response, threat hunting).</p>
+    <p>I also practise web application testing with the OWASP Top 10 and Burp Suite, and I put effort into report writing, so a technical finding becomes an action someone can take.</p>
+  </div>
+</section>
+
+<section id="projects" class="wrap">
+  <h2>Projects</h2>
+  <p class="sub">Select a project to see why I built it, what I did, and the evidence.</p>
+  <div class="grid" id="projects-grid"></div>
+</section>
+
+<section id="competitions" class="wrap">
+  <h2>Cybersecurity competitions</h2>
+  <div class="stack" id="comp-list"></div>
+</section>
+
+<section id="learning" class="wrap">
+  <h2>Practical learning</h2>
+  <p class="sub">Hands-on labs and practice. These are not certifications.</p>
+  <div class="grid" id="learn-grid"></div>
+</section>
+
+<section id="certifications" class="wrap">
+  <h2>Certifications</h2>
+  <div class="stack" id="cert-list"></div>
+</section>
+
+<section id="community" class="wrap">
+  <h2>Achievements and community</h2>
+  <div class="stack" id="comm-list"></div>
+</section>
+
+<section id="contact" class="wrap">
+  <h2>Contact</h2>
+  <p class="sub">Open to SOC analyst internships and entry-level security roles.</p>
+  <div class="actions" id="contact-links"></div>
+</section>
+</main>
+
+<footer class="wrap muted">© <span id="yr"></span> Arjun Kothari</footer>
+
+<dialog id="pdlg" aria-labelledby="pd-title">
+  <button class="x" id="pd-close" aria-label="Close project details">Close</button>
+  <div id="pd-body"></div>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
