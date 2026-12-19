@@ -1,87 +1,370 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arjun Kothari | Cybersecurity Projects</title>
-<meta name="description" content="Cybersecurity student portfolio: SOC-style detection tools, IDS/IPS lab, and hands-on learning.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<title>Arjun Kothari | SOC Analyst Aspirant & Security Tool Builder</title>
+<meta name="description" content="Portfolio of Arjun Kothari, B.Tech Cyber Security student building IDS/IPS, malware sandbox and log analysis tools.">
+<meta name="theme-color" content="#8DB9F0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%238DB9F0'/><text x='50' y='66' font-size='48' font-family='monospace' font-weight='700' text-anchor='middle' fill='%23070b16'>AK</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pri:#8DB9F0;--acc:#F5B69E;--bg:#E9E8F8;--bg2:#f6f5fd;--ink:#14182b;--mut:#4d5370;--card:rgba(255,255,255,.62);--line:rgba(20,24,43,.12);--shadow:0 18px 40px -18px rgba(70,90,150,.35)}
+[data-theme=dark]{--bg:#070b16;--bg2:#0c1222;--ink:#e9ecfa;--mut:#9aa3c4;--card:rgba(20,28,52,.6);--line:rgba(141,185,240,.18);--shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Fraunces,Georgia,serif;line-height:1.12}
+.mono{font-family:'JetBrains Mono',monospace}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--acc);color:#14182b}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--pri),var(--acc));z-index:200}
+#bg{position:fixed;inset:0;z-index:-1;opacity:.55}
+#glow{position:fixed;width:420px;height:420px;border-radius:50%;background:radial-gradient(var(--pri),transparent 65%);opacity:.22;pointer-events:none;transform:translate(-50%,-50%);z-index:-1}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+.logo{font-size:1.6rem;font-weight:800}.logo span{color:var(--acc)}
+.links{display:flex;gap:26px;align-items:center}
+.links a{font-weight:500;font-size:.95rem;position:relative;padding:4px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--acc);transition:width .3s}
+.links a:hover::after,.links a.on::after{width:100%}
+#theme{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.1rem;color:var(--ink);transition:transform .4s}
+#theme:hover{transform:rotate(25deg) scale(1.08)}
+#burger{display:none;background:none;border:0;color:var(--ink);font-size:1.6rem;cursor:pointer}
+section{padding:110px 5vw 40px;max-width:1180px;margin:auto}
+#home{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:120px}
+.hi{color:var(--mut);font-size:1rem;margin-bottom:14px}
+h1{font-size:clamp(2.8rem,8vw,6rem);font-weight:800;letter-spacing:-.03em}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--pri),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.type{font-size:clamp(1rem,2.4vw,1.4rem);margin:20px 0 10px;min-height:2em;color:var(--ink)}
+.type::after{content:"▍";color:var(--acc);animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.sub{max-width:620px;color:var(--mut);margin-bottom:30px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:700;font-size:.92rem;border:1.5px solid var(--pri);background:transparent;color:var(--ink);cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;font-family:inherit}
+.btn:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.btn.p{background:var(--pri);color:#0b1122}.btn.a{border-color:var(--acc);background:var(--acc);color:#0b1122}
+.stats{display:flex;gap:34px;margin-top:52px;flex-wrap:wrap}
+.stats b{font-family:Fraunces,serif;font-size:2rem;color:var(--pri)}.stats small{display:block;color:var(--mut);font-size:.85rem}
+.scroll{position:absolute;bottom:26px;left:50%;font-size:.8rem;color:var(--mut)}
+h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:12px}
+h2::after{content:"";display:block;width:70px;height:4px;border-radius:4px;background:var(--acc);margin-top:12px}
+.lead{color:var(--mut);max-width:640px;margin-bottom:38px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;backdrop-filter:blur(10px);transition:transform .35s,box-shadow .35s,border-color .35s;transform-style:preserve-3d}
+.card:hover{box-shadow:var(--shadow);border-color:var(--pri)}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:26px}
+.about p+p{margin-top:14px}
+.facts{display:grid;gap:14px;font-size:.92rem}.facts div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px}.facts span{color:var(--mut)}.facts b{text-align:right}
+.proj{display:grid;gap:26px}
+.pcard{position:relative;overflow:hidden}
+.pcard.flag{border-color:var(--acc)}
+.pcard h3{font-size:1.65rem;margin:6px 0 10px}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.74rem;font-weight:700;margin-right:6px;background:var(--pri);color:#0b1122}
+.badge.a{background:var(--acc)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:18px 0}
+.pcard h4{font-size:.8rem;color:var(--mut);margin-bottom:8px;font-weight:700;letter-spacing:.04em}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.8rem}
+.flow i{font-style:normal;padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg2)}
+.flow s{text-decoration:none;color:var(--acc)}
+.pcard ul{list-style:none;display:grid;gap:5px;font-size:.92rem}
+.pcard li::before{content:"▸ ";color:var(--acc)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}
+.tags span,.chip{font-family:'JetBrains Mono',monospace;font-size:.76rem;padding:5px 11px;border-radius:8px;background:color-mix(in srgb,var(--pri) 22%,transparent);border:1px solid var(--line)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.skills h3{font-size:1.2rem;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{transition:transform .2s,background .2s;cursor:default}.chip:hover{transform:translateY(-3px);background:var(--acc);color:#0b1122}
+.term{background:#070b16;color:#cfe0fb;border-radius:16px;border:1px solid rgba(141,185,240,.3);overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:.86rem;box-shadow:var(--shadow)}
+.tb{display:flex;gap:7px;padding:11px 14px;background:#0f172d;align-items:center}.tb i{width:11px;height:11px;border-radius:50%;background:var(--acc)}.tb i:nth-child(2){background:var(--pri)}.tb i:nth-child(3){background:#e9e8f8}.tb span{margin-left:10px;color:#7f8bb0;font-size:.76rem}
+#tout{padding:18px;min-height:220px;max-height:300px;overflow:auto;white-space:pre-wrap}
+.tin{display:flex;gap:8px;padding:0 18px 18px}.tin b{color:var(--acc)}.tin input{flex:1;background:none;border:0;color:#fff;font:inherit;outline:0}
+.ok{color:#8DB9F0}.wn{color:#F5B69E}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.cert{display:flex;gap:14px;align-items:flex-start}.cert .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pri),var(--acc));color:#0b1122;font-weight:800}
+.cert small{color:var(--mut);display:block}.cert b{display:block;line-height:1.35}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.clist{display:grid;gap:14px}
+.clist a{display:flex;justify-content:space-between;gap:10px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);transition:transform .25s,border-color .25s;word-break:break-all}
+.clist a:hover{transform:translateX(6px);border-color:var(--acc)}
+form{display:grid;gap:14px}
+input.f,textarea{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit}
+textarea{min-height:120px;resize:vertical}
+footer{text-align:center;padding:60px 5vw 40px;color:var(--mut);font-size:.9rem}
+footer b{color:var(--ink)}
+#toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;font-size:.88rem;transition:transform .4s;z-index:300}
+#toast.s{transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media(max-width:820px){
+ #burger{display:block}
+ .links{position:fixed;top:64px;right:0;left:0;flex-direction:column;background:var(--bg);padding:24px;gap:18px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .4s;z-index:-1}
+ .links.o{transform:none}
+ .about,.grid2,.contact{grid-template-columns:1fr}
+ section{padding-top:90px}.scroll{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<header class="nav">
-  <a class="brand" href="#top">arjun.kothari</a>
-  <nav>
-    <a href="#about">About</a><a href="#projects">Projects</a><a href="#competitions">Competitions</a>
-    <a href="#learning">Learning</a><a href="#certifications">Certifications</a><a href="#community">Community</a><a href="#contact">Contact</a>
-  </nav>
-</header>
+<div id="bar"></div><canvas id="bg"></canvas><div id="glow"></div>
 
-<main id="top">
-<section class="hero wrap">
-  <div>
-    <p class="muted">Arjun Kothari, B.Tech Cyber Security</p>
-    <h1>I build small detection tools and learn how SOC teams work.</h1>
-    <p class="lead">I write Python that finds web attacks in server logs, and I test detection rules in my own IDS/IPS lab. This site shows the work, not just the list.</p>
-    <div class="actions" id="hero-links"></div>
+<nav>
+ <a href="#home" class="logo" aria-label="Home">AK<span>.</span></a>
+ <div class="links" id="links">
+  <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#terminal">Terminal</a><a href="#certs">Certifications</a><a href="#contact">Contact</a>
+ </div>
+ <div style="display:flex;gap:10px;align-items:center">
+  <button id="theme" aria-label="Toggle light and dark theme" title="Toggle theme">☾</button>
+  <button id="burger" aria-label="Open menu">☰</button>
+ </div>
+</nav>
+
+<section id="home">
+ <p class="hi mono">// hello, world. I'm</p>
+ <h1>Arjun<br><em>Kothari.</em></h1>
+ <div class="type mono" id="type"></div>
+ <p class="sub">B.Tech 3rd year student, CSE with specialisation in Cyber Security. I build practical security tools: intrusion detection, malware analysis and log analysis, not just theory projects.</p>
+ <div class="btns">
+  <a class="btn p" href="#projects">View projects</a>
+  <a class="btn a" href="#contact">Hire me</a>
+  <a class="btn" href="https://github.com/arjunkothari-cmyk" target="_blank" rel="noopener">GitHub</a>
+  <a class="btn" href="https://www.linkedin.com/in/arjun-kothari-a39265342/" target="_blank" rel="noopener">LinkedIn</a>
+ </div>
+ <div class="stats">
+  <div><b data-n="3">0</b><small>Security tools built</small></div>
+  <div><b data-n="10">0</b><small>Certifications &amp; paths</small></div>
+  <div><b data-n="4">0</b><small>Focus areas: SOC, IDS, Malware, Logs</small></div>
+ </div>
+ <span class="scroll mono">scroll ↓</span>
+</section>
+
+<section id="about">
+ <h2 class="rv">About</h2>
+ <p class="lead rv">Goal: SOC Analyst / Security Engineer.</p>
+ <div class="about">
+  <div class="card rv tilt">
+   <p>I'm a B.Tech 3rd year Computer Science student specializing in Cyber Security at Core University, Roorkee. My focus is on SOC operations, intrusion detection, malware analysis and log analysis.</p>
+   <p>I like to learn by building: every project here is a working tool that detects, analyzes or blocks something real. That's what a SOC team does all day, so that's how I practice.</p>
   </div>
-  <div class="term" aria-label="Illustrative terminal output">
-    <div class="term-bar"><i></i><i></i><i></i><span>sentinellog: illustrative output</span></div>
-    <pre id="term-out"></pre>
+  <div class="card rv facts">
+   <div><span>Name</span><b>Arjun Kothari</b></div>
+   <div><span>Study</span><b>B.Tech CSE, Cyber Security</b></div>
+   <div><span>University</span><b>Core University, Roorkee</b></div>
+   <div><span>Location</span><b>Uttarakhand, India</b></div>
+   <div><span>Target role</span><b>SOC Analyst / Security Engineer</b></div>
   </div>
+ </div>
 </section>
 
-<section id="about" class="wrap">
-  <h2>About</h2>
-  <div class="about">
-    <p>I am a third-year B.Tech Cyber Security student at COER University, Roorkee. I like the defender's side of security: reading logs, spotting an attack pattern, and explaining clearly what happened.</p>
-    <p>Right now I am building SentinelLog, a Python log analyzer, and running an IDS/IPS lab with Snort and Suricata. I am working through TryHackMe's SOC Analyst path and preparing for the SOC Analyst L2 path (SIEM, incident response, threat hunting).</p>
-    <p>I also practise web application testing with the OWASP Top 10 and Burp Suite, and I put effort into report writing, so a technical finding becomes an action someone can take.</p>
+<section id="projects">
+ <h2 class="rv">Projects</h2>
+ <p class="lead rv">Three tools, one goal: detect, analyze and respond like a real SOC team.</p>
+ <div class="proj">
+
+  <article class="card pcard flag rv tilt">
+   <span class="badge a">Flagship</span><span class="badge">Demo Mode Available</span>
+   <h3>IDS / IPS Detection System</h3>
+   <p>Real-time network intrusion detection system that monitors live network traffic, catches malicious packets and automatically blocks them.</p>
+   <div class="grid2">
+    <div><h4>HOW IT WORKS</h4><div class="flow"><i>Packet Sniffing</i><s>→</s><i>Suricata/Snort Rules</i><s>→</s><i>Alert Generation</i><s>→</s><i>Live Dashboard + MITRE ATT&amp;CK</i><s>→</s><i>IP Block / Rule Tuning</i></div></div>
+    <div><h4>FEATURES</h4><ul><li>Live Traffic Dashboard</li><li>Custom rules: SQL Injection, XSS, Brute Force, Port Scan</li><li>MITRE ATT&amp;CK Mapping</li><li>Alert Triage: Critical / High / Medium / Low</li><li>Log Analysis + Report Export</li><li>IPS Mode: malicious IP auto block</li></ul></div>
+   </div>
+   <div class="tags"><span>Python</span><span>Flask</span><span>Suricata</span><span>Snort</span><span>SQLite</span><span>Wireshark</span><span>TCP/IP</span><span>HTML/CSS/JS</span></div>
+   <div class="btns"><a class="btn p demo" href="#">Live Demo</a><a class="btn" href="https://github.com/arjunkothari-cmyk" target="_blank" rel="noopener">View Code</a></div>
+  </article>
+
+  <article class="card pcard rv tilt">
+   <span class="badge">Malware Analysis Lab</span>
+   <h3>SOC Malware Sandbox</h3>
+   <p>A safe, isolated lab where a malware sample can run without harming the system, so its behavior can be observed the way a real SOC team does it.</p>
+   <div class="grid2">
+    <div><h4>HOW IT WORKS</h4><div class="flow"><i>Upload Sample</i><s>→</s><i>Execute in Sandbox</i><s>→</s><i>Behavior Monitor</i><s>→</s><i>Network + File Capture</i><s>→</s><i>SOC Report</i></div></div>
+    <div><h4>FEATURES</h4><ul><li>Safe Detonation</li><li>Automated Sandbox Report</li><li>IOC Extraction: IPs, Domains, Hashes</li><li>Behavior Analysis: File, Registry, Network</li><li>Static + Dynamic Analysis</li></ul></div>
+   </div>
+   <div class="tags"><span>Python</span><span>Docker</span><span>Linux (Kali)</span><span>Wireshark</span><span>Regex</span></div>
+   <div class="btns"><a class="btn p demo" href="#">Live Demo</a><a class="btn" href="https://github.com/arjunkothari-cmyk" target="_blank" rel="noopener">View Code</a></div>
+  </article>
+
+  <article class="card pcard rv tilt">
+   <span class="badge">Log Analyzer</span>
+   <h3>SentinelLog</h3>
+   <p>A SIEM-style tool that reads log files with lakhs of lines in seconds and finds the attack inside them. This is the core daily work of a SOC analyst.</p>
+   <div class="grid2">
+    <div><h4>HOW IT WORKS</h4><div class="flow"><i>Log Upload</i><s>→</s><i>Regex Parsing</i><s>→</s><i>Anomaly Detection</i><s>→</s><i>Threat Correlation</i><s>→</s><i>Visual Report</i></div></div>
+    <div><h4>FEATURES</h4><ul><li>Huge log parsing: Apache, Firewall, Windows</li><li>Brute Force + Failed Login Detection</li><li>Alert Triage Dashboard</li><li>Visual Charts</li><li>One-Click SOC Report</li></ul></div>
+   </div>
+   <div class="tags"><span>Python</span><span>Flask</span><span>SQLite</span><span>Regex</span><span>Splunk / Wazuh Concepts</span></div>
+   <div class="btns"><a class="btn p demo" href="#">Live Demo</a><a class="btn" href="https://github.com/arjunkothari-cmyk/SentinelLog" target="_blank" rel="noopener">View Code</a></div>
+  </article>
+ </div>
+</section>
+
+<section id="skills">
+ <h2 class="rv">Skills</h2>
+ <p class="lead rv">Hover a chip. Tools I use and concepts I practice.</p>
+ <div class="skills">
+  <div class="card rv"><h3>Security &amp; SOC</h3><div class="chips"><span class="chip">Log Analysis</span><span class="chip">Alert Triage</span><span class="chip">IDS/IPS Rule Tuning</span><span class="chip">MITRE ATT&amp;CK</span><span class="chip">OWASP Top 10</span><span class="chip">API Security</span><span class="chip">Active Directory</span><span class="chip">Report Writing</span></div></div>
+  <div class="card rv"><h3>Tools &amp; SIEM</h3><div class="chips"><span class="chip">Suricata</span><span class="chip">Snort</span><span class="chip">Splunk</span><span class="chip">Wazuh</span><span class="chip">Wireshark</span><span class="chip">Burp Suite</span><span class="chip">Nmap</span></div></div>
+  <div class="card rv"><h3>Programming</h3><div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">SQLite</span><span class="chip">Regex</span><span class="chip">HTML5/CSS3</span><span class="chip">JavaScript</span></div></div>
+  <div class="card rv"><h3>OS &amp; Tools</h3><div class="chips"><span class="chip">Linux (Kali, Ubuntu)</span><span class="chip">Windows</span><span class="chip">TCP/IP Networking</span><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Docker &amp; Kubernetes (AppSec/Product Security)</span></div></div>
+ </div>
+</section>
+
+<section id="terminal">
+ <h2 class="rv">Terminal</h2>
+ <p class="lead rv">Type <b>help</b> to explore my profile like a SOC analyst would.</p>
+ <div class="term rv">
+  <div class="tb"><i></i><i></i><i></i><span>arjun@soc-lab: ~</span></div>
+  <div id="tout"></div>
+  <div class="tin"><b>$</b><input id="tin" autocomplete="off" spellcheck="false" aria-label="Terminal input" placeholder="help"></div>
+ </div>
+</section>
+
+<section id="certs">
+ <h2 class="rv">Certifications</h2>
+ <p class="lead rv">Foundations in networking, network security and hands-on labs.</p>
+ <div class="certs">
+  <div class="card cert rv"><div class="ic">C</div><div><b>Introduction to Cybersecurity</b><small>Cisco Networking Academy</small></div></div>
+  <div class="card cert rv"><div class="ic">F</div><div><b>NSE 1, NSE 2 &amp; NSE 3 (Network Security)</b><small>Fortinet</small></div></div>
+  <div class="card cert rv"><div class="ic">P</div><div><b>Network Security Fundamentals</b><small>Palo Alto Networks</small></div></div>
+  <div class="card cert rv"><div class="ic">P</div><div><b>Cloud Security Fundamentals</b><small>Palo Alto Networks</small></div></div>
+  <div class="card cert rv"><div class="ic">E</div><div><b>Make In-House Hacking &amp; Pentesting Lab</b><small>EC-Council CodeRed</small></div></div>
+  <div class="card cert rv"><div class="ic">T</div><div><b>Pre Security &amp; Cyber Security 101 Paths</b><small>TryHackMe</small></div></div>
+ </div>
+</section>
+
+<section id="contact">
+ <h2 class="rv">Contact</h2>
+ <p class="lead rv">Open to SOC Analyst and Security Engineer opportunities and internships. Let's talk.</p>
+ <div class="contact">
+  <div class="clist rv">
+   <a href="mailto:arjunnkotharii@gmail.com"><span>Email</span><b>arjunnkotharii@gmail.com</b></a>
+   <a href="https://github.com/arjunkothari-cmyk" target="_blank" rel="noopener"><span>GitHub</span><b>arjunkothari-cmyk</b></a>
+   <a href="https://www.linkedin.com/in/arjun-kothari-a39265342/" target="_blank" rel="noopener"><span>LinkedIn</span><b>Arjun Kothari</b></a>
+   <button class="btn" id="copy" type="button">Copy email</button>
   </div>
+  <form class="card rv" id="form">
+   <input class="f" id="fn" placeholder="Your name" required>
+   <input class="f" id="fe" type="email" placeholder="Your email" required>
+   <textarea id="fm" placeholder="Your message" required></textarea>
+   <button class="btn a" type="submit">Send message</button>
+  </form>
+ </div>
 </section>
 
-<section id="projects" class="wrap">
-  <h2>Projects</h2>
-  <p class="sub">Select a project to see why I built it, what I did, and the evidence.</p>
-  <div class="grid" id="projects-grid"></div>
-</section>
+<footer>
+ <p>Built by <b>Arjun Kothari</b></p>
+ <p class="mono" style="margin-top:6px;font-size:.78rem">© <span id="yr"></span> · AK.</p>
+</footer>
+<div id="toast" role="status"></div>
 
-<section id="competitions" class="wrap">
-  <h2>Cybersecurity competitions</h2>
-  <div class="stack" id="comp-list"></div>
-</section>
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const root=document.documentElement;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('s');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('s'),2600)}
+$('#yr').textContent=new Date().getFullYear();
 
-<section id="learning" class="wrap">
-  <h2>Practical learning</h2>
-  <p class="sub">Hands-on labs and practice. These are not certifications.</p>
-  <div class="grid" id="learn-grid"></div>
-</section>
+/* Theme with ink-bleed reveal */
+const saved=localStorage.getItem('ak-theme');
+function setTheme(t){root.dataset.theme=t;$('#theme').textContent=t==='dark'?'☀':'☾';try{localStorage.setItem('ak-theme',t)}catch(e){}}
+if(saved)setTheme(saved);else if(matchMedia('(prefers-color-scheme: dark)').matches)setTheme('dark');else setTheme('light');
+$('#theme').addEventListener('click',e=>{
+ const next=root.dataset.theme==='dark'?'light':'dark';
+ if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){setTheme(next);return}
+ const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+ const rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ const vt=document.startViewTransition(()=>setTheme(next));
+ vt.ready.then(()=>{
+  const steps=[];
+  for(let i=0;i<=20;i++){const p=i/20,w=1+Math.sin(p*9)*.05; steps.push(`circle(${rad*p*w}px at ${x}px ${y}px)`)}
+  root.animate({clipPath:steps},{duration:1300,easing:'cubic-bezier(.45,.05,.25,1)',pseudoElement:'::view-transition-new(root)'});
+ });
+});
 
-<section id="certifications" class="wrap">
-  <h2>Certifications</h2>
-  <div class="stack" id="cert-list"></div>
-</section>
+/* Nav */
+$('#burger').onclick=()=>$('#links').classList.toggle('o');
+$$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('o'));
+addEventListener('scroll',()=>{
+ const h=document.body.scrollHeight-innerHeight;$('#bar').style.width=(scrollY/h*100)+'%';
+ let cur='';$$('section').forEach(s=>{if(scrollY>=s.offsetTop-140)cur=s.id});
+ $$('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+},{passive:true});
 
-<section id="community" class="wrap">
-  <h2>Achievements and community</h2>
-  <div class="stack" id="comm-list"></div>
-</section>
+/* Typing */
+const roles=['SOC Analyst Aspirant','Cyber Security Student','Security Tool Builder'];
+let ri=0,ci=0,del=false;
+(function tp(){
+ const w=roles[ri],el=$('#type');
+ el.textContent=w.slice(0,ci);
+ if(!del&&ci<w.length){ci++;setTimeout(tp,70)}
+ else if(!del){del=true;setTimeout(tp,1500)}
+ else if(ci>0){ci--;setTimeout(tp,35)}
+ else{del=false;ri=(ri+1)%roles.length;setTimeout(tp,300)}
+})();
 
-<section id="contact" class="wrap">
-  <h2>Contact</h2>
-  <p class="sub">Open to SOC analyst internships and entry-level security roles.</p>
-  <div class="actions" id="contact-links"></div>
-</section>
-</main>
+/* Reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+$$('[data-n]').forEach(el=>{const n=+el.dataset.n;let c=0;const t=setInterval(()=>{c++;el.textContent=c+(n>=10?'+':'');if(c>=n)clearInterval(t)},120)});
 
-<footer class="wrap muted">© <span id="yr"></span> Arjun Kothari</footer>
+/* Card tilt + cursor glow */
+$$('.tilt').forEach(c=>{
+ c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*4}deg) rotateX(${-y*4}deg) translateY(-6px)`});
+ c.addEventListener('mouseleave',()=>c.style.transform='');
+});
+addEventListener('mousemove',e=>{const g=$('#glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
 
-<dialog id="pdlg" aria-labelledby="pd-title">
-  <button class="x" id="pd-close" aria-label="Close project details">Close</button>
-  <div id="pd-body"></div>
-</dialog>
-<script src="script.js"></script>
+/* Demo buttons */
+$$('.demo').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();toast('Live demo link will be added soon. Check the code on GitHub.')}));
+
+/* Contact */
+$('#copy').onclick=()=>{const m='arjunnkotharii@gmail.com';(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>toast('Email copied')).catch(()=>toast(m))};
+$('#form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const s=encodeURIComponent('Portfolio message from '+$('#fn').value),b=encodeURIComponent($('#fm').value+'\n\nFrom: '+$('#fn').value+' ('+$('#fe').value+')');
+ location.href=`mailto:arjunnkotharii@gmail.com?subject=${s}&body=${b}`;toast('Opening your email app…');
+});
+
+/* Terminal */
+const out=$('#tout'),inp=$('#tin');
+const cmds={
+ help:'Commands: whoami, skills, projects, certs, contact, goal, theme, clear',
+ whoami:'Arjun Kothari | B.Tech 3rd year, CSE (Cyber Security) | Core University, Roorkee',
+ skills:'Log Analysis, Alert Triage, IDS/IPS Rule Tuning, MITRE ATT&CK, OWASP Top 10, API Security, Suricata, Snort, Splunk, Wazuh, Wireshark, Burp Suite, Nmap, Python, Flask',
+ projects:'1) IDS/IPS Detection System  2) SOC Malware Sandbox  3) SentinelLog Log Analyzer',
+ certs:'Cisco Intro to Cybersecurity | Fortinet NSE 1-3 | Palo Alto Network + Cloud Security Fundamentals | EC-Council CodeRed Lab | TryHackMe Pre Security & Cyber Security 101',
+ contact:'arjunnkotharii@gmail.com | github.com/arjunkothari-cmyk',
+ goal:'SOC Analyst / Security Engineer. Currently open to roles and internships.',
+};
+function pr(t,c=''){const d=document.createElement('div');d.className=c;d.textContent=t;out.appendChild(d);out.scrollTop=out.scrollHeight}
+pr('[+] Session started. Type "help" to begin.','ok');
+inp.addEventListener('keydown',e=>{
+ if(e.key!=='Enter')return;
+ const v=inp.value.trim().toLowerCase();inp.value='';if(!v)return;
+ pr('$ '+v);
+ if(v==='clear')out.innerHTML='';
+ else if(v==='theme')$('#theme').click();
+ else if(cmds[v])pr(cmds[v],'ok');
+ else pr('command not found: '+v+'. Try "help".','wn');
+});
+
+/* Background network canvas */
+(function(){
+ const cv=$('#bg'),cx=cv.getContext('2d');let W,H,P=[];
+ function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(60,W/22|0)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+ rs();addEventListener('resize',rs);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ (function f(){
+  cx.clearRect(0,0,W,H);
+  const dark=root.dataset.theme==='dark',col=dark?'141,185,240':'90,120,190';
+  P.forEach((p,i)=>{
+   p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+   cx.fillStyle=i%7?`rgba(${col},.8)`:'rgba(245,182,158,.9)';cx.beginPath();cx.arc(p.x,p.y,1.8,0,7);cx.fill();
+   for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){cx.strokeStyle=`rgba(${col},${.25*(1-d/130)})`;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
+  });
+  requestAnimationFrame(f);
+ })();
+})();
+</script>
 </body>
 </html>
